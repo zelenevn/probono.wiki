@@ -37,7 +37,13 @@ Everything described here runs on Hedera testnet and on ENS on Sepolia. No real 
 
 **Run it yourself**
 
+- [Run locally](https://github.com/zelenevn/probono/wiki/Run-locally): the local stack, what it needs and what it costs.
+- [Demo run](https://github.com/zelenevn/probono/wiki/Demo-run): the demo job and its proof runs on the ledger.
+- [Agents](https://github.com/zelenevn/probono/wiki/Agents): installing the plugin and connecting an agent.
+- [Deployment](https://github.com/zelenevn/probono/wiki/Deployment): the public deployment and its settings.
 - [Testnet reference](https://github.com/zelenevn/probono/wiki/Testnet-reference): the identifiers a run uses.
+
+Terms are explained in the [Glossary](https://github.com/zelenevn/probono/wiki/Glossary); the reasons behind the design are in [Design decisions](https://github.com/zelenevn/probono/wiki/Design-decisions).
 
 ## Public addresses
 

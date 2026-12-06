@@ -2,6 +2,7 @@
 
 - [Home](https://github.com/zelenevn/probono/wiki)
 - [Architecture](https://github.com/zelenevn/probono/wiki/Architecture)
+- [Glossary](https://github.com/zelenevn/probono/wiki/Glossary)
 
 **How it works**
 
@@ -26,4 +27,11 @@
 
 **Run it**
 
+- [Run locally](https://github.com/zelenevn/probono/wiki/Run-locally)
+- [Deployment](https://github.com/zelenevn/probono/wiki/Deployment)
+- [Demo run](https://github.com/zelenevn/probono/wiki/Demo-run)
 - [Testnet reference](https://github.com/zelenevn/probono/wiki/Testnet-reference)
+
+**Project**
+
+- [Design decisions](https://github.com/zelenevn/probono/wiki/Design-decisions)
