@@ -24,12 +24,15 @@ Everything described here runs on Hedera testnet and on ENS on Sepolia. No real 
 **How Hedera is used**
 
 - [Keys and accounts](https://github.com/zelenevn/probono/wiki/Keys-and-accounts): nested and threshold keys instead of a smart contract.
-- [Grant lifecycle](https://github.com/zelenevn/probono/wiki/Grant-lifecycle): USDC transfers and Consensus Service messages at each step.
+- [Payments](https://github.com/zelenevn/probono/wiki/Payments): x402 payments settled on Hedera through a facilitator.
+- [Public record](https://github.com/zelenevn/probono/wiki/Public-record): the two Consensus Service topics and their messages.
+- [Donor checks and swap](https://github.com/zelenevn/probono/wiki/Donor-checks-and-swap): USDC as a native token, and a swap on SaucerSwap.
 - [Testnet reference](https://github.com/zelenevn/probono/wiki/Testnet-reference): every account, token and topic.
 
 **How ENS is used**
 
-- [Architecture](https://github.com/zelenevn/probono/wiki/Architecture): where names are read.
+- [Names on ENS](https://github.com/zelenevn/probono/wiki/Names-on-ENS): the names, their records, and who reads them when.
+- [Payments](https://github.com/zelenevn/probono/wiki/Payments): the provider's name checked at every payment.
 - [Trust and limits](https://github.com/zelenevn/probono/wiki/Trust-and-limits): who writes names.
 
 **Run it yourself**

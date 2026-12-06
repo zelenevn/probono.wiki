@@ -57,7 +57,7 @@ Each contribution from a single account is accepted up to the remaining gap. The
 
 ### 4. Spending
 
-Each model call is one payment out of the grant account, decided and co-signed by the policy signer and countersigned with the lab grant key. The signer posts every decision, approved or refused, as `policy.decision` to the receipt log. The provider posts a `usage.receipt` for the call to the receipt log.
+Each model call is one payment out of the grant account, decided and co-signed by the policy signer and countersigned with the lab grant key. The signer posts every decision, approved or refused, as `policy.decision` to the receipt log. The provider posts a `usage.receipt` for the call to the receipt log. The details are on the [Payments](https://github.com/zelenevn/probono/wiki/Payments) page.
 
 ### 5. Result posted
 
