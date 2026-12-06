@@ -16,11 +16,11 @@ In words: `policy AND (lab OR refund)`. Every transfer out of the account needs 
 | Lab grant key | The lab, for this grant only: the lab's agent tools, or the web runner for a grant opened from the browser | Countersigning each payment |
 | Refund key | The policy signer (`REFUND_KEY`) | Returning money to donors |
 
-**Why it is nested.** An earlier design used a flat 2-of-3 key over the same three keys. Under it, the lab key and the refund key together could move the money without the policy signer. The nested key requires the policy key on every movement. The spike in [decision 0001](https://github.com/zelenevn/probono/blob/main/docs/decisions/0001-x402-payer.md) settled a payment through the x402 facilitator with this key, so the facilitator accepts it.
+**Why it is nested.** An earlier design used a flat 2-of-3 key over the same three keys. Under it, the lab grant key and the refund key together could move the money without the policy signer. The nested key requires the policy key on every movement. The spike in [decision 0001](https://github.com/zelenevn/probono/blob/main/docs/decisions/0001-x402-payer.md) settled a payment through the x402 facilitator with this key, so the facilitator accepts it.
 
 **What follows from it.**
 
-- The lab cannot move a grant's money alone. It needs the policy signer's signature, and the signer signs only a payment that matches the published plan.
+- The lab cannot move a grant's money alone. It needs the policy signer's signature, and the policy signer signs only a payment that matches the published plan.
 - The policy signer holds both the policy key and the refund key, so **the policy signer can move a grant's money alone**, to any account. It uses this to return money to donors. The policy signer is a service the team runs. It is trusted; it is not an independent or trustless party.
 - Before funding, a donor's tools read the account's key from the Mirror Node, Hedera's public read API, and check it has exactly this shape with the policy signer's published key (`checkGrantKey` in [`packages/shared`](https://github.com/zelenevn/probono/tree/main/packages/shared)).
 
@@ -40,11 +40,11 @@ These owner commands exist only on the command line. They are not agent tools, a
 
 ## The operator account
 
-The policy signer's operator account (`HEDERA_OPERATOR_ID`, `0.0.11700642` on testnet) pays for three things: creating grant accounts (about 1.5 HBAR each), the network fee of every refund out of a grant, and the signer's own messages (`policy.decision`, `grant.closed`). Its role is also part of how a grant is read: a debit out of a grant account whose transaction the operator paid for counts as a refund, and only a `grant.closed` posted by the operator closes a grant. The indexer trusts only grant accounts this operator created.
+The policy signer's operator account (`HEDERA_OPERATOR_ID`, `0.0.11700642` on testnet) pays for three things: creating grant accounts (about 1.5 HBAR each), the network fee of every refund out of a grant, and the policy signer's own messages (`policy.decision`, `grant.closed`). Its role is also part of how a grant is read: a debit out of a grant account whose transaction the operator paid for counts as a refund, and only a `grant.closed` posted by the operator closes a grant. The indexer trusts only grant accounts this operator created.
 
 ## The web runner's keys
 
-A lab in the browser has only its wallet, and a wallet prompt for every model call is not usable. So for a grant opened from the browser, the web runner makes the **lab grant key** and keeps it, one file per grant (`grant-keys/<grantId>.json`, mode 0600). That key is the grant's lab key, not the lab's own account key. It can move only that grant's money, only with the policy signer's signature, and so only inside the published plan. The lab's account key stays in its wallet; the wallet signs the request and the result. Details: [`backend/web-runner/README.md`](https://github.com/zelenevn/probono/blob/main/backend/web-runner/README.md).
+A lab in the browser has only its wallet, and a wallet prompt for every model call is not usable. So for a grant opened from the browser, the web runner makes the **lab grant key** and keeps it, one file per grant (`grant-keys/<grantId>.json`, mode 0600). That key is the lab grant key, not the lab's own account key. It can move only that grant's money, only with the policy signer's signature, and so only inside the published plan. The lab's account key stays in its wallet; the wallet signs the request and the result. Details: [`backend/web-runner/README.md`](https://github.com/zelenevn/probono/blob/main/backend/web-runner/README.md).
 
 ## Who can move money alone
 
@@ -61,6 +61,6 @@ The facilitator's fee payer, `0.0.7162784`, pays the network fee of each payment
 
 ## Where the detail is
 
-- The grant key and its check: [`backend/policy-signer/README.md`](https://github.com/zelenevn/probono/blob/main/backend/policy-signer/README.md#the-grant-account).
+- The grant account's key and its check: [`backend/policy-signer/README.md`](https://github.com/zelenevn/probono/blob/main/backend/policy-signer/README.md#the-grant-account).
 - Pairing and the owner commands: [`agents/tools/README.md`](https://github.com/zelenevn/probono/blob/main/agents/tools/README.md).
 - What each limit is enforced by: [`agents/README.md`](https://github.com/zelenevn/probono/blob/main/agents/README.md#spending-controls).

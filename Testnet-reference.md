@@ -15,7 +15,7 @@ Every public identifier Probono uses, with the file it comes from. Hedera identi
 | Policy signer's operator | [`0.0.11700642`](https://hashscan.io/testnet/account/0.0.11700642) | Comment on `INDEXER_OPERATOR_ACCOUNT` in [`.env.example`](https://github.com/zelenevn/probono/blob/main/.env.example) |
 | SaucerSwap V1 router | [`0.0.19264`](https://hashscan.io/testnet/contract/0.0.19264) | [`docs/decisions/0004-saucerswap.md`](https://github.com/zelenevn/probono/blob/main/docs/decisions/0004-saucerswap.md) |
 | WHBAR token | [`0.0.15058`](https://hashscan.io/testnet/token/0.0.15058) | [`docs/decisions/0004-saucerswap.md`](https://github.com/zelenevn/probono/blob/main/docs/decisions/0004-saucerswap.md) |
-| WHBAR/USDC pair, created by the team | [`0.0.11735415`](https://hashscan.io/testnet/account/0.0.11735415) | [`docs/decisions/0004-saucerswap.md`](https://github.com/zelenevn/probono/blob/main/docs/decisions/0004-saucerswap.md) |
+| WHBAR/USDC pair, created by the team | [`0.0.11735415`](https://hashscan.io/testnet/contract/0.0.11735415) | [`docs/decisions/0004-saucerswap.md`](https://github.com/zelenevn/probono/blob/main/docs/decisions/0004-saucerswap.md) |
 
 Both topics have no admin key and no submit key: anyone can post to them, and nobody can change or delete what was posted.
 

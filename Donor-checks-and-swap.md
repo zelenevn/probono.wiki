@@ -14,7 +14,7 @@ A donor's agent gives only to a request that passes five checks, only inside its
 
 The Mirror Node is Hedera's public read API; ENS text records hold each name's account and status. A failure to read the Mirror Node or ENS is an error, not a failed check: the gift stops and nothing is recorded.
 
-`fund-grant` runs the checks again immediately before it sends, and refuses unless all five pass. It also refuses a grant whose `fundBy` has passed or that the policy signer does not show as `open` with the same terms. It sends at most the funding gap: the smaller of the signer's gap and the budget minus the grant account's balance.
+`fund-grant` runs the checks again immediately before it sends, and refuses unless all five pass. It also refuses a grant whose `fundBy` has passed or that the policy signer does not show as `open` with the same terms. It sends at most the funding gap: the smaller of the policy signer's gap and the budget minus the grant account's balance.
 
 **Where the results are published.** After the transfer is confirmed on the ledger, the donor posts `grant.funding` to the request feed with the amount, the transfer ID and the five results as true or false. The reasons stay in the donor's local record. The platform API runs the same checks, without the mandate, at `GET /requests/{grantId}/verification`, so the platform and the donor agent cannot disagree.
 

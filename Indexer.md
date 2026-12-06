@@ -34,7 +34,7 @@ The indexer has no authority. It holds no Hedera key, signs nothing and posts no
 | `GET /grants/{grantId}/payments` | One grant's payments |
 | `GET /payments` | Payments out of grant accounts, with their state; `grantId` filters |
 | `GET /payments/{txId}` | One payment with the receipt that matched it; the auditor uses this |
-| `GET /receipts` | Every `usage.receipt` on the receipt topic, valid or not, with a reason |
+| `GET /receipts` | Every `usage.receipt` on the receipt log, valid or not, with a reason |
 | `GET /openapi.json` | The OpenAPI 3.1 description |
 | `GET /docs` | Swagger UI; `/` redirects here |
 | `GET /healthz` | `200` while the process serves; does not check the database or the Mirror Node |
@@ -55,7 +55,7 @@ Lists come in pages of up to 1000, newest first, with `limit`, `before` and a `n
 - `INDEXER_CORS_ORIGINS`: the browser origins allowed to read the API.
 - `INDEXER_ADDR`: the address it listens on.
 
-If you change the feed, receipt topic, window, facilitator or operator, every answer is worked out again from stored facts. The indexer does not read the ledger again.
+If you change the feed, receipt log, window, facilitator or operator, every answer is worked out again from stored facts. The indexer does not read the ledger again.
 
 ## Where it runs
 

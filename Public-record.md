@@ -5,7 +5,7 @@ Everything that makes up a grant, apart from the money itself, is a message on o
 | Topic | ID | What it holds |
 | --- | --- | --- |
 | Request feed | `0.0.11726411` | What grants ask for and what happens to them: requests, gifts, swap decisions, results, closings |
-| Receipt log | `0.0.11726414` in the shared config; `0.0.11730527` in the public deployment | What happened at each payment: the signer's decisions, the providers' receipts, audit verdicts |
+| Receipt log | `0.0.11726414` in the shared config; `0.0.11730527` in the public deployment | What happened at each payment: the policy signer's decisions, the providers' receipts, audit verdicts |
 
 The topic IDs come from [`packages/shared/config/probono.json`](https://github.com/zelenevn/probono/blob/main/packages/shared/config/probono.json). The public deployment posts receipts and decisions to `0.0.11730527`, the default of `RECEIPT_TOPIC` in [`deploy/dokploy/compose.yaml`](https://github.com/zelenevn/probono/blob/main/deploy/dokploy/compose.yaml), because the receipt's fields are still provisional. The local stack creates two scratch topics of its own. The platform's grant pages read receipts from the shared config's topic; the consequences are on the [Platform](https://github.com/zelenevn/probono/wiki/Platform#which-topic-each-page-reads) page.
 

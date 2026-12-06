@@ -11,7 +11,7 @@ The full table, with where each value is set and the test that shows a refused a
 
 **Enforced by the policy signer.**
 
-- **The co-signature.** A grant account's key requires the policy signer's signature (see [Keys and accounts](https://github.com/zelenevn/probono/wiki/Keys-and-accounts)). Before it signs a payment the signer checks: the grant may spend now; the plan names this provider and model; the provider's ENS name resolves to the payee and its status is `active`; the amount is at most the plan's unit price and at most `PER_CALL_CAP_USDC`; and spent plus reserved plus this amount is within the budget. It also allows at most 120 decisions per grant per 60 seconds.
+- **The co-signature.** A grant account's key requires the policy signer's signature (see [Keys and accounts](https://github.com/zelenevn/probono/wiki/Keys-and-accounts)). Before it signs a payment the policy signer checks: the grant may spend now; the plan names this provider and model; the provider's ENS name resolves to the payee and its status is `active`; the amount is at most the plan's unit price and at most `PER_CALL_CAP_USDC`; and spent plus reserved plus this amount is within the budget. It also allows at most 120 decisions per grant per 60 seconds.
 
 **Rules in code the agent's operator runs.** Every other limit lives in the tools library ([`agents/tools`](https://github.com/zelenevn/probono/tree/main/agents/tools)) or the agent tools server ([`agents/grant-tools`](https://github.com/zelenevn/probono/tree/main/agents/grant-tools)). These rules are tested, and they stop an honest process. Someone who controls that process, or holds the agent's key, can step around them.
 
@@ -32,7 +32,7 @@ The [README](https://github.com/zelenevn/probono/blob/main/README.md#what-is-fin
 
 **Testnet only.** Every account, token and topic is on Hedera testnet, and every name is on ENS on Sepolia. The USDC is testnet USDC `0.0.429274`. No real money has moved.
 
-**The policy signer is a trusted service, and the team runs it.** It holds the policy key and the refund key of every grant account, and together they satisfy `policy AND (lab OR refund)`. So whoever runs the signer can move any grant's money to any account, without the lab. The lab's tools check every payment the signer builds, byte for byte, before countersigning; that catches a signer that builds the wrong payment, but it does not protect a grant from a signer that misuses both keys. What would remove this trust is a contract, or a group of independent signers, in the signer's place. Neither is built.
+**The policy signer is a trusted service, and the team runs it.** It holds the policy key and the refund key of every grant account, and together they satisfy `policy AND (lab OR refund)`. So whoever runs the policy signer can move any grant's money to any account, without the lab. The lab's tools check every payment the policy signer builds, byte for byte, before countersigning; that catches a signer that builds the wrong payment, but it does not protect a grant from a signer that misuses both keys. What would remove this trust is a contract, or a group of independent signers, in the policy signer's place. Neither is built.
 
 **A person approves every name.** A name is admitted when the holder of the ENS operator key runs the admin command of the platform API, which writes the records with that key. The same operator address holds every write role on the resolver, so it can also change or remove any name's records. Nothing approves a name automatically.
 

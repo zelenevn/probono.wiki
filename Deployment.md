@@ -14,9 +14,9 @@ The backend is [`deploy/dokploy/compose.yaml`](https://github.com/zelenevn/probo
 | `auditor` | https://probono-auditor.zlnck.dev | With `auditor-db`, `auditor-worker` and Ollama as the reference model |
 | `simple-adapter`, `indexer-db`, `auditor-db`, `auditor-worker`, `ollama` | Not public | Only on the stack's own network |
 
-The simple adapter holds the vendor API key and is reachable only from the gateway, with a shared secret. Every container runs read-only, with all Linux capabilities dropped and `no-new-privileges`. State lives in named volumes: the gateway's receipt outbox, the signer's registry, the two databases, the Ollama models, the platform API's files and the web runner's grant keys.
+The simple adapter holds the vendor API key and is reachable only from the gateway, with a shared secret. Every container runs read-only, with all Linux capabilities dropped and `no-new-privileges`. State lives in named volumes: the gateway's receipt outbox, the policy signer's registry, the two databases, the Ollama models, the platform API's files and the web runner's grant keys.
 
-**Topology.** The stack uses the shared request feed `0.0.11726411`. It posts receipts and payment decisions to `RECEIPT_TOPIC`, which defaults to the scratch topic `0.0.11730527`, not to the shared receipt log `0.0.11726414`, because the receipt's fields are still provisional. The indexer trusts only grant accounts created by the signer's operator account.
+**Topology.** The stack uses the shared request feed `0.0.11726411`. It posts receipts and payment decisions to `RECEIPT_TOPIC`, which defaults to the scratch topic `0.0.11730527`, not to the shared receipt log `0.0.11726414`, because the receipt's fields are still provisional. The indexer trusts only grant accounts created by the policy signer's operator account.
 
 **The frontend** is not in this stack. [`.github/workflows/frontend.yml`](https://github.com/zelenevn/probono/blob/main/.github/workflows/frontend.yml) checks it and deploys both Workers on a push to `main`, the platform (`probono-platform`, https://platform.probono-lab.app) first and then the landing page (`probono-landing`, https://probono-lab.app).
 

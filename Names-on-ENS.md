@@ -36,9 +36,9 @@ The record keys are defined in [`packages/shared/src/ens.ts`](https://github.com
 | Platform | `agent-index` and each provider's records | To show the provider directory and the names on grant pages |
 | Platform API | Names | To refuse an application for a name that is taken, and in its request checks |
 
-Every read is pinned to one Sepolia block, and the policy signer records that block as `ensBlock` in its `policy.decision`. A read that fails is an error, never a missing name: the signer refuses the payment with `resolver_failed`. The shared reader is `@probono/shared/ens` in [`packages/shared`](https://github.com/zelenevn/probono/tree/main/packages/shared).
+Every read is pinned to one Sepolia block, and the policy signer records that block as `ensBlock` in its `policy.decision`. A read that fails is an error, never a missing name: the policy signer refuses the payment with `resolver_failed`. The shared reader is `@probono/shared/ens` in [`packages/shared`](https://github.com/zelenevn/probono/tree/main/packages/shared).
 
-The local stack does not read ENS: its policy signer and tools read a stand-in name file (`PROBONO_NAME_SOURCE=file`), which the signer allows only on scratch topics.
+The local stack does not read ENS: its policy signer and tools read a stand-in name file (`PROBONO_NAME_SOURCE=file`), which the policy signer allows only on scratch topics.
 
 ## Applying, approving and issuing a name
 
@@ -57,5 +57,5 @@ The auditor can also delist a provider whose score falls below 40. That write is
 ## Where the detail is
 
 - Records, the reader and the registrar: [`ens/README.md`](https://github.com/zelenevn/probono/blob/main/ens/README.md).
-- How the signer resolves a provider: [`backend/policy-signer/README.md`](https://github.com/zelenevn/probono/blob/main/backend/policy-signer/README.md#resolving-the-providers-name).
+- How the policy signer resolves a provider: [`backend/policy-signer/README.md`](https://github.com/zelenevn/probono/blob/main/backend/policy-signer/README.md#resolving-the-providers-name).
 - Applications: [`backend/platform-api/README.md`](https://github.com/zelenevn/probono/blob/main/backend/platform-api/README.md).

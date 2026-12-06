@@ -25,7 +25,7 @@ sequenceDiagram
   participant Donor
   participant Gateway as "Provider gateway"
   participant Log as "Receipt log"
-  Lab->>Signer: POST /grants with a new lab key
+  Lab->>Signer: POST /grants with a new lab grant key
   Signer->>Grant: create account, key policy AND (lab OR refund)
   Lab->>Feed: grant.request (plan, budget, fundBy, spendBy)
   Donor->>Grant: USDC transfer, memo = grant ID
@@ -41,27 +41,27 @@ sequenceDiagram
 
 ### 1. Opened: `awaiting_request`
 
-The lab makes a new key for this grant only, the **lab grant key**, and sends its public half to `POST /grants` on the policy signer. The signer accepts the request in one of two ways: with its bearer token (the web runner uses this), or signed by a key of the lab's own account together with the lab's ENS name, which must resolve to that account and must not be `delisted`.
+The lab makes a new key for this grant only, the **lab grant key**, and sends its public half to `POST /grants` on the policy signer. The policy signer accepts the request in one of two ways: with its bearer token (the web runner uses this), or signed by a key of the lab's own account together with the lab's ENS name, which must resolve to that account and must not be `delisted`.
 
-The signer's operator account creates the grant account and pays for it, about 1.5 HBAR. The account's key is `policy AND (lab OR refund)` (see [Keys and accounts](https://github.com/zelenevn/probono/wiki/Keys-and-accounts)), its memo is `probono:grant:<grantId>`, it holds no HBAR, and it has one automatic token association, so the first USDC transfer associates the token without a separate step. The grant ID is `grant-` and 16 hex characters.
+The policy signer's operator account creates the grant account and pays for it, about 1.5 HBAR. The account's key is `policy AND (lab OR refund)` (see [Keys and accounts](https://github.com/zelenevn/probono/wiki/Keys-and-accounts)), its memo is `probono:grant:<grantId>`, it holds no HBAR, and it has one automatic token association, so the first USDC transfer associates the token without a separate step. The grant ID is `grant-` and 16 hex characters.
 
 ### 2. Requested: `open`
 
-The lab's own account posts `grant.request` to the request feed: the title, a specification URI and its SHA-256 hash, the plan (provider, model, unit price and number of calls per line), the budget, `fundBy`, `spendBy`, and the grant account. The budget must equal the sum of calls times unit price, and `fundBy` must not be after `spendBy`. The signer takes the first such message for the grant whose payer is the lab account that opened it, and ignores later or foreign ones.
+The lab's own account posts `grant.request` to the request feed: the title, a specification URI and its SHA-256 hash, the plan (provider, model, unit price and number of calls per line), the budget, `fundBy`, `spendBy`, and the grant account. The budget must equal the sum of calls times unit price, and `fundBy` must not be after `spendBy`. The policy signer takes the first such message for the grant whose payer is the lab account that opened it, and ignores later or foreign ones.
 
 ### 3. Funded: `active`
 
-A donor sends USDC to the grant account with the grant ID as memo, then posts `grant.funding` with the amount, the transfer ID and the results of its five checks. The signer ignores `grant.funding`; it counts only the transfers on the ledger.
+A donor sends USDC to the grant account with the grant ID as memo, then posts `grant.funding` with the amount, the transfer ID and the results of its five checks. The policy signer ignores `grant.funding`; it counts only the transfers on the ledger.
 
-Each contribution from a single account is accepted up to the remaining gap. The contribution that brings the accepted total exactly to the budget, at or before `fundBy`, makes the grant `active`. Anything above the gap, anything after activation and anything after `fundBy` is excess, and the signer returns excess at once.
+Each contribution from a single account is accepted up to the remaining gap. The contribution that brings the accepted total exactly to the budget, at or before `fundBy`, makes the grant `active`. Anything above the gap, anything after activation and anything after `fundBy` is excess, and the policy signer returns excess at once.
 
 ### 4. Spending
 
-Each model call is one payment out of the grant account, decided and co-signed by the policy signer and countersigned with the lab grant key. The signer posts every decision, approved or refused, as `policy.decision` to the receipt log. The provider posts a `usage.receipt` for the call to the receipt log. The details are on the [Payments](https://github.com/zelenevn/probono/wiki/Payments) page.
+Each model call is one payment out of the grant account, decided and co-signed by the policy signer and countersigned with the lab grant key. The policy signer posts every decision, approved or refused, as `policy.decision` to the receipt log. The provider posts a `usage.receipt` for the call to the receipt log. The details are on the [Payments](https://github.com/zelenevn/probono/wiki/Payments) page.
 
 ### 5. Result posted
 
-The lab's account posts `grant.result` with the result's URI and SHA-256 hash. From then on the signer refuses every payment for the grant (`grant_result_posted`).
+The lab's account posts `grant.result` with the result's URI and SHA-256 hash. From then on the policy signer refuses every payment for the grant (`grant_result_posted`).
 
 ### 6. Money returned
 
@@ -75,8 +75,8 @@ When nothing is left to return, the operator posts `grant.closed` to the request
 
 | Deadline | Before it | When it passes |
 | --- | --- | --- |
-| `fundBy` | Contributions count toward the budget | If the budget is not funded, the grant is `expired`. After `fundBy` plus 15 seconds, so the Mirror Node can catch up, the signer returns every accepted contribution in full (memo kind `expired`) and posts `grant.closed` with `spent` 0. An expired grant that never received a contribution gets no `grant.closed`. |
-| `spendBy` | An `active` grant may pay providers | The signer refuses payments (`grant_past_spend_by`) and returns the unspent part as in step 6 |
+| `fundBy` | Contributions count toward the budget | If the budget is not funded, the grant is `expired`. After `fundBy` plus 15 seconds, so the Mirror Node can catch up, the policy signer returns every accepted contribution in full (memo kind `expired`) and posts `grant.closed` with `spent` 0. An expired grant that never received a contribution gets no `grant.closed`. |
+| `spendBy` | An `active` grant may pay providers | The policy signer refuses payments (`grant_past_spend_by`) and returns the unspent part as in step 6 |
 
 ## Where the detail is
 

@@ -28,8 +28,8 @@ sequenceDiagram
 ```
 
 1. **The price.** The lab sends an ordinary OpenAI-style chat request to `POST /v1/chat/completions` on the provider gateway. The gateway prices it from its price file, by output-size tier, and answers 402 with the amount, the asset (USDC `0.0.429274`), the account to pay (`payTo`) and the facilitator's fee payer.
-2. **The request to the signer.** The lab's tools build a payment request from that quote (`requestId`, `grantId`, provider name, model, amount, asset, `payTo`, `feePayer`, `requestedAt`), sign its canonical JSON with the lab grant key, and send it to `POST /payments` on the policy signer.
-3. **The decision.** The signer runs its checks (below). It builds the transfer itself: one debit of the amount from the grant account and one credit to `payTo`, a transaction ID for the facilitator's fee payer, 120 seconds of validity. It reserves the amount, signs with the policy key, posts its `policy.decision` to the receipt log, and only then returns the signed bytes.
+2. **The request to the policy signer.** The lab's tools build a payment request from that quote (`requestId`, `grantId`, provider name, model, amount, asset, `payTo`, `feePayer`, `requestedAt`), sign its canonical JSON with the lab grant key, and send it to `POST /payments` on the policy signer.
+3. **The decision.** The policy signer runs its checks (below). It builds the transfer itself: one debit of the amount from the grant account and one credit to `payTo`, a transaction ID for the facilitator's fee payer, 120 seconds of validity. It reserves the amount, signs with the policy key, posts its `policy.decision` to the receipt log, and only then returns the signed bytes.
 4. **The two signatures.** The lab's tools check the bytes before countersigning: every node copy is identical, the transfer equals the one rebuilt from the lab's own request, it carries exactly one signature and that one is the policy key's, and at least 30 seconds of validity remain. Then the lab countersigns with the lab grant key. Policy plus lab satisfies the grant key `policy AND (lab OR refund)`.
 5. **The x402 request.** The lab repeats the chat request with the signed transfer in the `PAYMENT-SIGNATURE` header. The gateway checks it against its own requirements and asks the facilitator to verify it.
 6. **The facilitator.** The gateway runs the upstream model first, so a failed call is not charged. Then it asks the facilitator to settle; the facilitator submits the transfer to Hedera. The gateway sends the answer only after the Mirror Node, Hedera's public read API, shows the transfer as `SUCCESS`.
@@ -50,11 +50,11 @@ A refusal is a decision too: it is answered with HTTP 200 and published like an 
 
 ## What the tools check before money moves
 
-The lab's tools, which run on the lab's machine or in the web runner, refuse the call before anything is signed when the request is not a valid canonical inference request, the quote is not USDC on Hedera testnet, `payTo` is not the account the provider's name resolves to, or the amount is above the caller's maximum. After the signer answers they check the bytes as in step 4. These are rules in the tools' code, not guarantees; the guarantees are the signer's co-signature and the ledger. Details: [`agents/tools/README.md`](https://github.com/zelenevn/probono/blob/main/agents/tools/README.md#paying-from-a-grant).
+The lab's tools, which run on the lab's machine or in the web runner, refuse the call before anything is signed when the request is not a valid canonical inference request, the quote is not USDC on Hedera testnet, `payTo` is not the account the provider's name resolves to, or the amount is above the caller's maximum. After the policy signer answers they check the bytes as in step 4. These are rules in the tools' code, not guarantees; the guarantees are the policy signer's co-signature and the ledger. Details: [`agents/tools/README.md`](https://github.com/zelenevn/probono/blob/main/agents/tools/README.md#paying-from-a-grant).
 
 ## Who pays the network fee
 
-The facilitator's fee payer, `0.0.7162784`. The transfer's transaction ID names it, so it pays the fee, and the grant account's debit is exactly the price. The grant account holds no HBAR. The provider pays the fee of its own receipt; the signer's operator pays for `policy.decision`.
+The facilitator's fee payer, `0.0.7162784`. The transfer's transaction ID names it, so it pays the fee, and the grant account's debit is exactly the price. The grant account holds no HBAR. The provider pays the fee of its own receipt; the policy signer's operator pays for `policy.decision`.
 
 ## How a call is never paid twice
 
@@ -67,5 +67,5 @@ The facilitator's fee payer, `0.0.7162784`. The transfer's transaction ID names 
 ## Where the detail is
 
 - The gateway's flow, prices, receipts and errors: [`backend/provider-gateway/README.md`](https://github.com/zelenevn/probono/blob/main/backend/provider-gateway/README.md).
-- The signer's payment API: [`backend/policy-signer/README.md`](https://github.com/zelenevn/probono/blob/main/backend/policy-signer/README.md#payments).
-- Why the signer builds the transfer and the lab countersigns: [decision 0001](https://github.com/zelenevn/probono/blob/main/docs/decisions/0001-x402-payer.md).
+- The policy signer's payment API: [`backend/policy-signer/README.md`](https://github.com/zelenevn/probono/blob/main/backend/policy-signer/README.md#payments).
+- Why the policy signer builds the transfer and the lab countersigns: [decision 0001](https://github.com/zelenevn/probono/blob/main/docs/decisions/0001-x402-payer.md).

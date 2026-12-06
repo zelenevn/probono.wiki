@@ -4,13 +4,13 @@ The web runner is the service that lets a lab signed in with a Hedera wallet ope
 
 A lab's agent keeps a key for each grant on its own machine and signs each payment itself. A lab in the browser has only its wallet, and a wallet prompt for every model call is not usable. So for a grant opened from the browser, the web runner makes the grant's key, keeps it, and runs the paid calls when the signed-in lab asks.
 
-It uses the same code as the [agent tools](https://github.com/zelenevn/probono/wiki/Agents) (`@probono/tools`). A paid call goes through `grantCall`, the function behind the lab agent's paid call. It asks the provider for a quote, gets the policy signer's decision, checks the bytes of the signer's transaction, counter-signs with the grant's key, sends it to the provider gateway, and then checks the receipt on the receipt log. The steps are in [Payments](https://github.com/zelenevn/probono/wiki/Payments).
+It uses the same code as the [agent tools](https://github.com/zelenevn/probono/wiki/Agents) (`@probono/tools`). A paid call goes through `grantCall`, the function behind the lab agent's paid call. It asks the provider for a quote, gets the policy signer's decision, checks the bytes of the policy signer's transaction, counter-signs with the grant's key, sends it to the provider gateway, and then checks the receipt on the receipt log. The steps are in [Payments](https://github.com/zelenevn/probono/wiki/Payments).
 
 The web runner does not post the lab's request or its result to the request feed. The wallet posts both, so both come from the lab's own account. The web runner does not fund grants and holds no USDC.
 
 ## What it holds and what it is trusted with
 
-- **One lab grant key per grant opened through it.** It is the grant's lab key, not the lab's own account key. Each key is a file with mode 0600 under `grant-keys/` in its state folder. The grant account's key is `policy AND (lab OR refund)`: a key list whose second member is a threshold key, a key that any 1 of its 2 members can satisfy. So the lab grant key can move only that grant's money, only with the policy signer's co-signature, and the signer signs only payments inside the published plan. The lab's account key stays in its wallet. More in [Keys and accounts](https://github.com/zelenevn/probono/wiki/Keys-and-accounts).
+- **One lab grant key per grant opened through it.** It is the lab grant key, not the lab's own account key. Each key is a file with mode 0600 under `grant-keys/` in its state folder. The grant account's key is `policy AND (lab OR refund)`: a key list whose second member is a threshold key, a key that any 1 of its 2 members can satisfy. So the lab grant key can move only that grant's money, only with the policy signer's co-signature, and the policy signer signs only payments inside the published plan. The lab's account key stays in its wallet. More in [Keys and accounts](https://github.com/zelenevn/probono/wiki/Keys-and-accounts).
 - **The policy signer's bearer token** (`POLICY_SIGNER_TOKEN`). The web runner opens grants at the policy signer's `POST /grants` with this token, naming the signed-in account as the lab account. It then checks on the Mirror Node, Hedera's public read service, that the new account's key is `policy AND (lab OR refund)` with its key in it.
 - **Its state folder.** It holds `grants.json` (the grants opened here, and pending ones), the key files, `calls/` (every paid call: prompt, answer, amount, transaction, receipt state) and `records/` (the call records the receipt check uses).
 
@@ -49,7 +49,7 @@ Every route except `/healthz` and `/session` needs `Authorization: Bearer <token
 | `POST /session` | Sign in with one wallet signature; returns a session token |
 | `POST /quotes` | A provider's live price for one call of a model |
 | `POST /grants` | Open a grant for a lab name under `labs.probono.eth` that resolves to the signed-in account |
-| `GET /grants` | The signed-in account's grants here, with the signer's view of each |
+| `GET /grants` | The signed-in account's grants here, with the policy signer's view of each |
 | `POST /grants/{grantId}/calls` | Make one paid model call from the grant |
 | `GET /grants/{grantId}/calls` | Every call of the grant, oldest first |
 | `GET /grants/{grantId}/report` | A self-contained HTML report of the grant's calls; the browser uploads it to the platform API |

@@ -15,8 +15,8 @@ It does not start the platform, the platform API, the web runner or the auditor.
 How it differs from the public deployment:
 
 - **Topics.** `setup.sh` creates two scratch Consensus Service topics, append-only logs on Hedera with no admin or submit key, as the stack's request feed and receipt log.
-- **Names.** The policy signer and the tools read a stand-in name file instead of ENS (`PROBONO_NAME_SOURCE=file`), because no ENS name points at throwaway accounts. The signer allows this only when both topics are scratch topics. The file uses the real namespaces: `lab.labs.probono.eth`, `donor.donors.probono.eth`, `provider.providers.probono.eth`.
-- **Prices.** One price, 0.001 USDC per call, as a single tier of 256 output tokens. The signer's `PER_CALL_CAP_USDC` is 0.01.
+- **Names.** The policy signer and the tools read a stand-in name file instead of ENS (`PROBONO_NAME_SOURCE=file`), because no ENS name points at throwaway accounts. The policy signer allows this only when both topics are scratch topics. The file uses the real namespaces: `lab.labs.probono.eth`, `donor.donors.probono.eth`, `provider.providers.probono.eth`.
+- **Prices.** One price, 0.001 USDC per call, as a single tier of 256 output tokens. The policy signer's `PER_CALL_CAP_USDC` is 0.01.
 
 ## What it needs
 
@@ -37,7 +37,7 @@ docker compose up -d --build --wait         # first time: build and model downlo
 
 **`./setup.sh`** creates the two scratch topics; generates a policy key, a refund key, a signer token and a database password; creates three accounts associated with USDC (a token association is the opt-in a Hedera account needs before it can hold a token): the provider, the lab and the donor; and writes `deploy/local/.env` (mode 0600) and `.state/`, both git-ignored. It prints what it created, never a key. It refuses to run while `.env` or `.state/` exists.
 
-**`./run-grant.sh`** runs the project's own command line against the stack as the lab and the donor, and checks every step against the Mirror Node, Hedera's public read API, the signer and the indexer: a plain paid call and its receipt; `open-grant` and `post-request`; the donor's `list-requests`, `verify-request` and `fund-grant`; a paid call from the grant and its receipt; `post-result`; the closing job's refund and `grant.closed`; and the indexer's view of the grant's payments. Each run writes `.state/runs/run-<time>.json`.
+**`./run-grant.sh`** runs the project's own command line against the stack as the lab and the donor, and checks every step against the Mirror Node, Hedera's public read API, the policy signer and the indexer: a plain paid call and its receipt; `open-grant` and `post-request`; the donor's `list-requests`, `verify-request` and `fund-grant`; a paid call from the grant and its receipt; `post-result`; the closing job's refund and `grant.closed`; and the indexer's view of the grant's payments. Each run writes `.state/runs/run-<time>.json`.
 
 **`./teardown.sh`** stops the stack, returns any USDC left in grant accounts, returns the three accounts' USDC to the operator, deletes the three accounts with the operator as beneficiary, checks every balance twice, and removes `.env` and `.state/` only if all of that holds.
 
